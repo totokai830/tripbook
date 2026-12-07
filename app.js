@@ -6,7 +6,7 @@
 /* ---------- icons & constants ---------- */
 const P={sight:"M4 8h3l2-3h6l2 3h3v11H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7",food:"M7 3v18 M4.5 3v5a2.5 2.5 0 0 0 5 0V3 M17 21V3c-2.5 1.5-3 6-3 9h3",stay:"M3 19V6 M3 15h18v4 M21 15v-2.5a3 3 0 0 0-3-3h-7V15 M7 12.5a1.5 1.5 0 1 0 0-.01",move:"M4 7h16v3.5a1.8 1.8 0 0 0 0 3.6V18H4v-3.9a1.8 1.8 0 0 0 0-3.6z M14 7v11",shop:"M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2",act:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",etc:"M5 12h.01 M12 12h.01 M19 12h.01",
 walk:"M13 4.5a1.5 1.5 0 1 0 0-.01 M10 21l2-6 3 3v3 M12 15l-1-5 4 2 2 3 M11 10l-3 2v3",train:"M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z M6 10h12 M9 14h.01 M15 14h.01 M8 21l2-3 M16 21l-2-3",bus:"M5 4h14v13H5z M5 11h14 M8 17v3 M16 17v3 M8 14h.01 M16 14h.01",car:"M4 16v-4l2-5h12l2 5v4z M4 16v3 M20 16v3 M7.5 13h.01 M16.5 13h.01",plane:"M2 13l20-8-6 16-4-6z M12 15l4-6",boat:"M3 16l2 5h14l2-5z M12 3v13 M12 4l6 9h-6",bike:"M6 18a3 3 0 1 0 0-.01 M18 18a3 3 0 1 0 0-.01 M6 18l4-8h6l2 8 M10 10L9 7H7 M12 18l3-8",transit:"M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z M6 10h12 M9 14h.01 M15 14h.01 M8 21l2-3 M16 21l-2-3",
-plan:"M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",near:"M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 13a1 1 0 1 0 0-2",wish:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z",money:"M3 6h18v12H3z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6",pack:"M4 8h16v12H4z M9 8V5h6v3 M9 12v4 M15 12v4",info:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",book:"M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5 2 2 0 0 0 2 2.5h14 M8 7h8",more:"M4 6h16 M4 12h16 M4 18h16",
+plan:"M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",near:"M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 13a1 1 0 1 0 0-2",wish:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z",money:"M3 6h18v12H3z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6",pack:"M4 8h16v12H4z M9 8V5h6v3 M9 12v4 M15 12v4",info:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",book:"M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5 2 2 0 0 0 2 2.5h14 M8 7h8",more:"M4 6h16 M4 12h16 M4 18h16",wallet:"M3 8a2 2 0 0 1 2-2h14v13H5a2 2 0 0 1-2-2z M3 8l13-4v2 M15 12.5h3",folder:"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",img:"M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15 9.5a1 1 0 1 0 0-.01",pdf:"M6 3h9l4 4v14H6z M14 3v5h5 M9 14h1.5a1.5 1.5 0 0 0 0-3H9v6",share:"M12 15V3 M8 7l4-4 4 4 M5 12v8h14v-8",
 pin:"M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z M12 11a2 2 0 1 0 0-.01",check:"M5 12l5 5 9-10",x:"M6 6l12 12 M18 6L6 18",plus:"M12 5v14 M5 12h14",magic:"M4 20L15 9 M14 4v3 M19 9h3 M17.5 5.5l2-2 M12.5 6.5L11 5 M17.5 12.5l1.5 1.5",copy:"M8 8h12v12H8z M4 16V4h12",edit:"M4 20h4L19 9l-4-4L4 16z",search:"M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13 M15.5 15.5L21 21",save:"M12 3v12 M7 10l5 5 5-5 M4 20h16",nav:"M3 11l18-8-8 18-2-8z",chev:"M9 6l6 6-6 6",back:"M15 6l-6 6 6 6",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2",offline:"M12 3v12 M7 10l5 5 5-5 M5 21h14",
 sun:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10 M12 1.5v2 M12 20.5v2 M4.6 4.6l1.4 1.4 M18 18l1.4 1.4 M1.5 12h2 M20.5 12h2 M4.6 19.4l1.4-1.4 M18 6l1.4-1.4",partly:"M8 2.5v1.5 M3.2 6.2l1 1 M1.5 11h1.5 M8 6.5a3.5 3.5 0 0 0-3.2 5 M9 20h8a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 9 20z",cloud:"M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z",rain:"M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z M8 21l1-3 M12 21l1-3 M16 21l1-3",snow:"M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z M8 19.5h.01 M12 21h.01 M16 19.5h.01",storm:"M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z M13 15l-2 3h3l-2 3",fog:"M4 9h16 M4 13h16 M6 17h12"};
 const ico=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.etc}"/></svg>`;
@@ -79,6 +79,7 @@ function norm(t){
   t.wish.forEach(s=>{s.id=s.id||uid();s.move=s.move||{}});
   t.members=Array.isArray(t.members)&&t.members.length?t.members:["我"];
   t.currency=t.currency||"NT$";t.home=t.home||"NT$";t.rate=num(t.rate)||1;
+  if(!Array.isArray(t.folders))t.folders=[{id:"f-tix",name:"票券"},{id:"f-doc",name:"證件"},{id:"f-etc",name:"其他"}];
   return t;
 }
 function status(t){
@@ -108,7 +109,7 @@ function land(t,cls="land"){
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object"){trips={};Object.values(o).forEach(t=>{if(t&&t.id)trips[t.id]=norm(t)});return true}}catch(e){}return false}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(trips));return true}catch(e){toast("儲存失敗：手機空間不足或瀏覽器禁止儲存");return false}}
 function save(t,quiet){t.updated=Date.now();trips[t.id]=t;persist();if(!quiet)render(true)}
-function remove(id){delete trips[id];persist();render()}
+function remove(id){delete trips[id];persist();render();setTimeout(()=>{if(!trips[id])fsAll(id).then(fs=>Promise.all(fs.map(f=>fsDel(f.id)))).catch(()=>{})},8000)}
 function mut(fn,undoMsg){const t=cur,before=clone(t);fn(t);save(t);if(undoMsg)toast(undoMsg,()=>save(norm(before)))}
 function toast(msg,undo){clearTimeout(toastT);toastEl.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">復原</button>':""}`;toastEl.hidden=false;if(undo)toastEl.querySelector("button").onclick=()=>{undo();toastEl.hidden=true};toastT=setTimeout(()=>toastEl.hidden=true,5000)}
 function netState(){sync.className="sync"+(online()?"":" off");sync.innerHTML=online()?"":"<i></i>離線中";sync.title=online()?"":"離線中，照常可用"}
@@ -230,6 +231,7 @@ function segInfo(t,d,i,r){
   if(tab==="transit"&&rt&&rt.opts&&rt.opts.length){const o=rt.opts[rt.pick||0]||rt.opts[0],tl=o.legs.filter(l=>l.m!=="WALK");
     return{saved:true,icon:(LM[(mainLeg(o)||{}).m]||["","transit"])[1],main:esc(tl.map(l=>`${l.name||(LM[l.m]||["交通"])[0]} 坐 ${l.stops.length+1} 站`).join(" → ")||"步行"),sub:dur(o.dur/60)+(o.tr?" · 轉乘 "+o.tr+" 次":"")+" · 已存"}}
   if(tab!=="transit"&&rt&&!rt.none)return{saved:true,icon:tab,main:TABMODE[tab][0]+" "+dur(rt.dur/60),sub:fmtM(rt.dist)+" · 已存走法"};
+  if(r.noLoc){const miss=[s,t.days[d].stops[i+1]].filter(x=>!hasXY(x)).map(x=>"「"+x.name+"」").join("、");return{saved:false,warn:true,icon:"pin",main:"缺少位置，查不到路線",sub:miss+" 還沒有位置，點這裡補上"}}
   const mv=MOVES[r.mode]||MOVES.walk;
   return{saved:false,icon:r.mode,main:mv[0]+(s.move.mode?"":"（預設）")+(r.mm!=null?" · "+dur(r.mm)+(r.est?"（估）":""):""),sub:(r.dist!=null?fmtKm(r.dist)+" · ":"")+"看怎麼走"};
 }
@@ -238,9 +240,9 @@ function segInfo(t,d,i,r){
 function plan(t,d){
   let clock=toMin(d.startTime||"09:00");const st=d.stops,out=[];
   st.forEach((s,i)=>{
-    const a=toMin(s.time)??clock,e=a==null?null:a+num(s.dur),nx=st[i+1];let mm=null,est=false,dist=null;
+    const nat=clock,a=toMin(s.time)??clock,lv=toMin(s.leave),e=a==null?null:(lv!=null&&lv>=a?lv:a+num(s.dur)),late=s.time&&nat!=null&&a!=null&&nat>a?nat-a:0,nx=st[i+1];let mm=null,est=false,dist=null;
     if(nx){if(hasXY(s)&&hasXY(nx))dist=km(s,nx);if(s.move.min!==undefined&&s.move.min!==null&&s.move.min!=="")mm=num(s.move.min);else if(dist!=null){mm=estMin(modeOf(s,dist),dist);est=true}}
-    out.push({s,a,e,mm,est,dist,mode:modeOf(s,dist)});clock=e==null?null:e+(mm||0);
+    out.push({s,a,e,mm,est,dist,late,stay:a!=null&&e!=null?e-a:num(s.dur),mode:modeOf(s,dist),noLoc:nx?!(hasXY(s)&&hasXY(nx)):false});clock=e==null?null:e+(mm||0);
   });return out;
 }
 const dayKm=d=>{let k=0;for(let i=0;i<d.stops.length-1;i++)if(hasXY(d.stops[i])&&hasXY(d.stops[i+1]))k+=km(d.stops[i],d.stops[i+1]);return k};
@@ -314,9 +316,9 @@ function parseHash(){
   if(p[0]==="t"&&trips[p[1]])return{v:p[2]||"plan",id:p[1],d:p[3]!=null&&p[3]!==""?+p[3]:null,i:p[4]!=null&&p[4]!==""?+p[4]:null};
   return{v:"home"};
 }
-const NAV=[["plan","行程","plan"],["map","地圖","map"],["near","探索","near"],["money","記帳","money"],["more","更多","more"]];
+const NAV=[["plan","行程","plan"],["map","地圖","map"],["near","探索","near"],["wallet","票夾","wallet"],["money","記帳","money"],["more","更多","more"]];
 const NAVOF={stop:"plan",route:"plan",wish:"more",pack:"more",info:"more",book:"more"};
-const TITLES={map:"地圖",near:"附近探索",money:"記帳分帳",more:"更多",wish:"口袋清單",pack:"行李清單",info:"票券與備忘",book:"旅遊小書",stop:"地點",route:"怎麼去"};
+const TITLES={wallet:"票夾",map:"地圖",near:"附近探索",money:"記帳分帳",more:"更多",wish:"口袋清單",pack:"行李清單",info:"票券與備忘",book:"旅遊小書",stop:"地點",route:"怎麼去"};
 function softRender(){if(!sheet.hidden)return;const ae=document.activeElement;if(ae&&app.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;render(true)}
 function render(keepScroll){
   unmountMaps();
@@ -329,10 +331,11 @@ function render(keepScroll){
     topl.innerHTML=`<button class="back" type="button" data-a="${top?"home":"up"}" aria-label="${top?"回到所有旅程":"返回"}">${ico("back")}</button><div class="ttl">${R.v==="plan"?esc(cur.title):TITLES[R.v]||""}${R.v==="plan"?"":`<small>${esc(cur.title)}</small>`}</div>`}
   if(cur){const act=NAVOF[R.v]||R.v;bnav.innerHTML=NAV.map(([k,v,ic])=>`<a href="#/t/${encodeURIComponent(cur.id)}/${k}" ${act===k?'aria-current="page"':""}>${ico(ic)}${v}</a>`).join("");bnav.hidden=false;document.body.classList.add("has-nav")}
   else{bnav.hidden=true;document.body.classList.remove("has-nav")}
-  const V={plan:vPlan,map:vMap,near:vNear,money:vMoney,more:vMore,wish:vWish,pack:vPack,info:vInfo,book:vBook,stop:vStop,route:vRoute};
+  const V={wallet:vWallet,plan:vPlan,map:vMap,near:vNear,money:vMoney,more:vMore,wish:vWish,pack:vPack,info:vInfo,book:vBook,stop:vStop,route:vRoute};
   app.innerHTML=cur?(V[R.v]||vPlan)(cur):vHome();
   mountMaps();
   if(R.v==="route")autoRoute();
+  if(R.v==="wallet")fillWallet();
   if(!keepScroll&&prevKey!==R.v+"|"+R.id+"|"+R.d+"|"+R.i)scrollTo(0,0);
 }
 
@@ -364,11 +367,11 @@ function vPlan(t){
   const dk=dayKm(d),endT=rows.length?rows[rows.length-1].e:null,cost=d.stops.reduce((a,s)=>a+num(s.cost),0);
   const segIdx=rows.map((r,i)=>i).filter(i=>i<rows.length-1&&rows[i].dist!=null),savedN=segIdx.filter(i=>segInfo(t,day,i,rows[i]).saved).length;
   const li=rows.map((r,i)=>{const s=r.s,c=CATS[s.cat]||CATS.sight,nx=d.stops[i+1];
-    let seg="";if(nx){const sg=segInfo(t,day,i,r);seg=`<div style="grid-column:1/3"></div><div class="seg"><a href="${tpath("route",day,i)}" class="${sg.saved?"saved":""}"><span class="si">${ico(sg.icon)}</span><span class="sx"><span>${sg.main}</span><small>${esc(sg.sub)}</small></span>${sg.saved?ico("check","ok"):ico("chev")}</a></div>`}
-    return`<li class="stop${i===rows.length-1?" last":""}${s.done?" done":""}${i===nextI?" next":""}" style="--cc:${c[1]}"><div class="t">${fmt(r.a)}<small>${r.e!=null&&num(s.dur)?"至 "+fmt(r.e):""}</small></div>
+    let seg="";if(nx){const sg=segInfo(t,day,i,r);seg=`<div style="grid-column:1/3"></div><div class="seg"><a href="${tpath("route",day,i)}" class="${sg.saved?"saved":sg.warn?"warn":""}"><span class="si">${ico(sg.icon)}</span><span class="sx"><span>${sg.main}</span><small>${esc(sg.sub)}</small></span>${sg.saved?ico("check","ok"):ico("chev")}</a></div>`}
+    return`<li class="stop${i===rows.length-1?" last":""}${s.done?" done":""}${i===nextI?" next":""}" style="--cc:${c[1]}"><div class="t">${fmt(r.a)}<small>${r.e!=null&&r.stay?"至 "+fmt(r.e):""}</small></div>
     <div class="rail"><button class="pin" data-a="done" data-i="${i}" aria-label="${s.done?"取消已去":"標記已去"}">${ico(s.done?"check":s.cat||"sight")}</button></div>
     <a class="scard" href="${tpath("stop",day,i)}" style="text-decoration:none"><span class="nm"><span>${esc(s.name||"未命名地點")}</span>${i===nextI?'<span class="chip live">下一站</span>':ico("chev")}</span>
-    <span class="meta"><b style="color:${c[1]}">${c[0]}</b>${num(s.dur)?`<span>停留 ${dur(num(s.dur))}</span>`:""}${num(s.cost)?`<span class="num">${esc(money(num(s.cost),t.currency))}</span>`:""}</span>${s.time||!hasXY(s)?`<span class="flags">${s.time?`<span class="chip">指定 ${esc(s.time)} 抵達</span>`:""}${!hasXY(s)?'<span class="chip warn">沒有位置，點進去用搜尋補上</span>':""}</span>`:""}
+    <span class="meta"><b style="color:${c[1]}">${c[0]}</b>${r.stay?`<span>停留 ${dur(r.stay)}</span>`:""}${num(s.cost)?`<span class="num">${esc(money(num(s.cost),t.currency))}</span>`:""}</span>${s.time||s.leave||r.late||!hasXY(s)?`<span class="flags">${s.time?`<span class="chip">固定 ${esc(s.time)} 抵達</span>`:""}${s.leave?`<span class="chip">固定 ${esc(s.leave)} 出發</span>`:""}${r.late?`<span class="chip warn">時間太趕，可能晚到 ${dur(r.late)}</span>`:""}${!hasXY(s)?'<span class="chip warn">沒有位置，點進去補上</span>':""}</span>`:""}
     ${s.note?`<span class="memo note">${esc(s.note)}</span>`:""}</a>${seg}</li>`}).join("");
   return`<div class="cover thero" style="--tc:${hue(t)}">${land(t)}<div class="tx"><div class="row between"><span class="chip ${st.k==="live"?"live":""}">${esc(st.txt)}</span><button class="btn sm" data-a="tripedit" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff">${ico("edit")}編輯</button></div>
   <h1>${esc(t.title||"未命名旅程")}</h1><div>${esc(t.place||"")}${t.start?" · "+esc(t.start)+(endD?" – "+ymd(endD):""):""}</div>
@@ -382,13 +385,16 @@ function vPlan(t){
 }
 function vStop(t){
   const d=R.d,i=R.i,s=t.days[d].stops[i],rows=plan(t,t.days[d]),r=rows[i],c=CATS[s.cat]||CATS.sight,st=t.days[d].stops;
-  const segCard=(k,label)=>{const a=st[k],b=st[k+1],sg=segInfo(t,d,k,rows[k]);return`<a class="item" href="${tpath("route",d,k)}" style="--cc:#4b5873"><div class="ico">${ico(sg.icon)}</div><div><div class="note">${label}</div><div class="nm">${esc(a.name)} → ${esc(b.name)}</div><div class="note">${sg.main} · ${esc(sg.sub)}</div></div>${ico("chev")}</a>`};
+  const segCard=(k,label)=>{const sg=segInfo(t,d,k,rows[k]);return`<a class="item" href="${tpath("route",d,k)}" style="--cc:${sg.warn?"#d9462a":"#4b5873"}"><div class="ico">${ico(sg.icon)}</div><div><div class="nm">${label}</div><div class="note">${sg.main} · ${esc(sg.sub)}</div></div>${ico("chev")}</a>`};
   return`<div class="shero" style="--cc:${c[1]}"><div class="row" style="gap:6px"><span class="chip">${ico(s.cat||"sight")}${c[0]}</span><span class="chip">Day ${d+1}${dayLabel(t,d)?" · "+esc(dayLabel(t,d)):""}</span>${s.done?'<span class="chip">已去過</span>':""}</div>
-  <h1>${esc(s.name)}</h1><div class="num" style="font-size:18px">${fmt(r.a)}${r.e!=null&&num(s.dur)?" – "+fmt(r.e):""}${num(s.dur)?`<span style="font-size:14px;opacity:.85">　停留 ${dur(num(s.dur))}</span>`:""}</div>${s.addr?`<div style="opacity:.9">${esc(s.addr)}</div>`:""}</div>
+  <h1>${esc(s.name)}</h1><div class="num" style="font-size:18px">${fmt(r.a)}${r.e!=null&&r.stay?" – "+fmt(r.e):""}${r.stay?`<span style="font-size:14px;opacity:.85">　停留 ${dur(r.stay)}</span>`:""}</div>${s.addr?`<div style="opacity:.9">${esc(s.addr)}</div>`:""}</div>
   <div class="acts4"><a href="${esc(gmNav(null,s,"transit"))}" target="_blank" rel="noopener">${ico("nav")}導航過去</a><a href="${esc(gmPlace(s))}" target="_blank" rel="noopener">${ico("pin")}看地圖</a><button data-a="donehere">${ico("check")}${s.done?"取消已去":"標記已去"}</button><button data-a="editstop">${ico("edit")}編輯</button></div>
   ${hasXY(s)?`<div class="card"><div class="row between"><h3>位置</h3><button class="btn sm" data-a="livetoggle">${ico("near")}${watchId!=null?"停止定位":"顯示我的位置"}</button></div><div class="fig mid" data-map="stop" data-d="${d}" data-i="${i}"></div>${watchId!=null?`<div class="live"><i></i><span id="livetxt" data-lat="${s.lat}" data-lng="${s.lng}" data-name="${esc(s.name)}">定位中…</span></div>`:""}</div>`:`<div class="card"><h3>還沒有位置</h3><p class="note" style="margin:0">按「編輯」搜尋這個地點，就能看地圖、查怎麼去。</p></div>`}
-  <div class="card"><h3>資訊</h3><dl class="kv" style="margin:0">${num(s.cost)?`<dt>花費</dt><dd class="num">${esc(money(num(s.cost),t.currency))}</dd>`:""}${s.time?`<dt>指定時間</dt><dd>${esc(s.time)} 抵達</dd>`:""}<dt>備註</dt><dd style="white-space:pre-wrap">${esc(s.note||"—")}</dd></dl></div>
-  ${i>0||i<st.length-1?`<div class="sect"><h3>怎麼來、怎麼去</h3><div class="list">${i>0?segCard(i-1,"從上一站過來"):""}${i<st.length-1?segCard(i,"前往下一站"):""}</div></div>`:""}`;
+  <div class="card"><div class="row between"><h3>時間安排</h3><button class="btn sm" data-a="stoptime">${ico("edit")}調整時間</button></div>
+  <div class="tgrid"><div><span class="note">抵達</span><b class="num">${fmt(r.a)||"—"}</b><span class="note">${s.time?"固定時間":"接續上一站"}</span></div><div><span class="note">停留</span><b class="num">${r.stay?dur(r.stay):"—"}</b><span class="note">${s.leave?"依出發時間算":"自訂長度"}</span></div><div><span class="note">出發</span><b class="num">${fmt(r.e)||"—"}</b><span class="note">${s.leave?"固定時間":"抵達＋停留"}</span></div></div>
+  ${r.late?`<div class="chip warn" style="justify-self:start;white-space:normal">照前面的行程，預計 ${fmt(r.a+r.late)} 才到，比設定的 ${esc(s.time)} 晚 ${dur(r.late)}</div>`:""}</div>
+  <div class="card"><h3>資訊</h3><dl class="kv" style="margin:0">${num(s.cost)?`<dt>花費</dt><dd class="num">${esc(money(num(s.cost),t.currency))}</dd>`:""}<dt>備註</dt><dd style="white-space:pre-wrap">${esc(s.note||"—")}</dd></dl></div>
+  ${i>0||i<st.length-1?`<div class="sect"><h3>交通</h3><div class="list">${i>0?segCard(i-1,"從上一站「"+esc(st[i-1].name)+"」過來"):""}${i<st.length-1?segCard(i,"前往下一站「"+esc(st[i+1].name)+"」"):""}</div></div>`:""}`;
 }
 const curTabX=(a,r)=>tabOf(modeOf(a,r.dist));
 function vRoute(t){
@@ -396,7 +402,7 @@ function vRoute(t){
   const key=t.id+"|"+a.id+"|"+b.id;if(rs.key!==key){const tf=a.move.tf||"all",x=a.move.routes&&a.move.routes[TK[tf]];rs={key,tab:tabOf(r.mode),tf,busy:false,err:"",open:x&&x.pick||0,when:"plan"}}
   const tab=rs.tab,rt=a.move.routes&&a.move.routes[rkey(tab,rs.tf)],usingThis=tab==="transit"?(curTabX(a,r)==="transit"&&(a.move.tf||"all")===rs.tf):curTabX(a,r)===tab,both=hasXY(a)&&hasXY(b),tz=tripTz(t);
   let body="";
-  if(!both)body=`<div class="empty">兩個地點都要有位置才能查路線。到地點頁按「編輯」搜尋地點即可。</div>`;
+  if(!both)body=`<div class="card"><h3>${[a,b].filter(x=>!hasXY(x)).map(x=>"「"+esc(x.name)+"」").join("、")}還沒有位置</h3><p class="note" style="margin:0">兩個地點都要有位置才能查路線，跟距離遠近無關。補上位置後，大眾運輸、步行、單車、開車都能查。</p><div class="row">${[[a,i],[b,i+1]].filter(x=>!hasXY(x[0])).map(x=>`<button class="btn pri" data-a="fixloc" data-i="${x[1]}">${ico("search")}替「${esc(x[0].name)}」找位置</button>`).join("")}</div></div>`;
   else if(rs.busy)body=`<div class="empty">正在查詢路線…</div>`;
   else if(rs.err&&!rt)body=`<div class="empty">${esc(rs.err)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-a="rfetch">再試一次</button></div></div>`;
   else if(!rt)body=`<div class="empty">${online()?"還沒查過這段路線。":"離線中，這段路線還沒存下來。連上網路後再查。"}${online()?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-a="rfetch">查詢路線</button></div>`:""}</div>`;
@@ -423,7 +429,7 @@ function vRoute(t){
   }
   const date=dayDate(t,d),whenTxt=date&&r.e!=null?dayLabel(t,d)+" "+fmt(r.e):"現在";
   return`<div class="card"><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#2348d8;color:#fff">A</span><b style="flex:1">${esc(a.name)}</b></div><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#d9462a;color:#fff">B</span><b style="flex:1">${esc(b.name)}</b></div>
-  <div class="note">${r.dist!=null?"直線 "+fmtKm(r.dist)+" · ":""}${r.e!=null?"預計 "+fmt(r.e)+" 出發":""}</div></div>
+  <div class="note">${r.dist!=null?"直線 "+fmtKm(r.dist)+" · ":""}${r.e!=null?"預計 "+fmt(r.e)+" 出發":""}${r.mm!=null&&r.e!=null?"，約 "+fmt(r.e+r.mm)+" 到":""}</div></div>
   <div class="modes" role="group" aria-label="交通方式">${Object.entries(TABMODE).map(([k,v])=>`<button aria-pressed="${tab===k}" data-a="rtab" data-k="${k}">${ico(v[1])}${v[0]}</button>`).join("")}</div>
   ${tab==="transit"&&both?`<div class="seg3" role="group" aria-label="大眾運輸種類">${Object.entries(TFN).map(([k,v])=>`<button aria-pressed="${rs.tf===k}" data-a="rtf" data-k="${k}">${v}</button>`).join("")}</div>`:""}
   ${tab==="transit"&&both&&online()?`<div class="chips sm"><span class="note" style="align-self:center;flex:none">出發時間</span><button aria-pressed="${rs.when==="plan"}" data-a="rwhen" data-k="plan">依行程時間（${esc(whenTxt)}）</button><button aria-pressed="${rs.when==="now"}" data-a="rwhen" data-k="now">現在出發</button></div>`:""}
@@ -534,6 +540,86 @@ function textTrip(t){
   return s;
 }
 
+/* ---------- wallet: photos & PDFs kept on this phone (IndexedDB), works offline ---------- */
+let idbP=null,wal={folder:"all",urls:[],files:[]};
+function idb(){if(!idbP)idbP=new Promise((ok,no)=>{const r=indexedDB.open("tripbook-files",1);r.onupgradeneeded=()=>{r.result.createObjectStore("files",{keyPath:"id"}).createIndex("trip","trip")};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return idbP}
+const reqP=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function fsAll(trip){const d=await idb();return reqP(d.transaction("files").objectStore("files").index("trip").getAll(trip))}
+async function fsGet(id){const d=await idb();return reqP(d.transaction("files").objectStore("files").get(id))}
+async function fsPut(o){const d=await idb();return reqP(d.transaction("files","readwrite").objectStore("files").put(o))}
+async function fsDel(id){const d=await idb();return reqP(d.transaction("files","readwrite").objectStore("files").delete(id))}
+async function shrink(file,max,q){
+  const bmp=await createImageBitmap(file),k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+  c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("toBlob")),"image/jpeg",q));
+}
+const fsize=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function freeUrls(){wal.urls.forEach(u=>URL.revokeObjectURL(u));wal.urls=[]}
+const objUrl=b=>{const u=URL.createObjectURL(b);wal.urls.push(u);return u};
+function vWallet(t){
+  if(wal.folder!=="all"&&!t.folders.some(f=>f.id===wal.folder))wal.folder="all";
+  const fo=t.folders.find(f=>f.id===wal.folder);
+  return`<p class="sub">Klook、KKday 票券、訂房確認、證件照片…存在這支手機，沒網路也能打開。</p>
+  <div class="chips" role="group" aria-label="資料夾"><button aria-pressed="${wal.folder==="all"}" data-a="wfolder" data-k="all">全部 <span class="note" data-cnt="all"></span></button>${t.folders.map(f=>`<button aria-pressed="${wal.folder===f.id}" data-a="wfolder" data-k="${esc(f.id)}">${ico("folder")}${esc(f.name)} <span class="note" data-cnt="${esc(f.id)}"></span></button>`).join("")}<button data-a="wnewf">${ico("plus")}新資料夾</button></div>
+  <div class="row"><label class="btn pri" for="wal-in">${ico("plus")}加入照片或 PDF${fo?"到「"+esc(fo.name)+"」":""}</label><input type="file" id="wal-in" class="vh" accept="image/*,application/pdf" multiple>${fo?`<button class="btn" data-a="wfset">${ico("gear")}資料夾設定</button>`:""}</div>
+  <div class="wgrid" id="wgrid"><p class="note">載入中…</p></div>
+  <p class="note" style="margin:0" id="wuse"></p>`;
+}
+async function fillWallet(){
+  const t=cur,g=$("#wgrid");if(!t||!g)return;freeUrls();
+  let fs=[];try{fs=await fsAll(t.id)}catch(e){g.innerHTML=`<div class="empty">這個瀏覽器不能存檔案（可能是無痕模式）。</div>`;return}
+  if(R.v!=="wallet"||cur!==t)return;
+  fs.sort((a,b)=>b.added-a.added);wal.files=fs;
+  const valid=new Set(t.folders.map(f=>f.id));
+  document.querySelectorAll("[data-cnt]").forEach(el=>{const k=el.dataset.cnt;el.textContent=k==="all"?fs.length:fs.filter(f=>f.folder===k).length});
+  const show=wal.folder==="all"?fs:fs.filter(f=>f.folder===wal.folder);
+  const fname=id=>{const f=t.folders.find(x=>x.id===id);return f?f.name:"未分類"};
+  g.innerHTML=show.length?show.map(f=>`<button class="wtile" data-a="wview" data-id="${esc(f.id)}">${f.type==="application/pdf"?`<span class="wpdf">${ico("pdf")}PDF</span>`:`<img alt="" src="${objUrl(f.thumb||f.blob)}">`}<span class="wcap"><b>${esc(f.name)}</b>${wal.folder==="all"?`<small>${esc(valid.has(f.folder)?fname(f.folder):"未分類")}</small>`:""}</span></button>`).join("")
+    :`<div class="empty" style="grid-column:1/-1">${wal.folder==="all"?"票夾是空的。按「加入照片或 PDF」，把票券截圖、QR code、訂房確認放進來。":"這個資料夾還沒有檔案。"}</div>`;
+  const tot=fs.reduce((a,f)=>a+(f.size||0),0);$("#wuse").textContent=fs.length?`共 ${fs.length} 個檔案，${fsize(tot)}。票夾只存在這支手機，不會放進「備份檔」，重要的請另外保存原檔。`:"";
+}
+async function addFiles(list){
+  const t=cur,folder=wal.folder!=="all"?wal.folder:(t.folders[0]||{}).id||"";let n=0,fail=0;
+  for(const f of list){
+    toast("處理中 "+(n+fail+1)+"/"+list.length+"…");
+    try{let blob=f,thumb=null,type=f.type||"";
+      if(type.startsWith("image/")){try{blob=await shrink(f,2400,.9);type="image/jpeg";thumb=await shrink(f,420,.75)}catch(e){blob=f;thumb=null}}
+      else if(type!=="application/pdf"){fail++;continue}
+      await fsPut({id:uid()+uid(),trip:t.id,folder,name:(f.name||"檔案").replace(/\.[^.]+$/,""),type,blob,thumb,size:blob.size,added:Date.now()});n++}catch(e){fail++}
+  }
+  toast(fail?"已加入 "+n+" 個，"+fail+" 個無法加入（只支援照片和 PDF，或手機空間不足）":"已加入 "+n+" 個檔案");fillWallet();
+}
+async function viewFile(id){
+  const f=await fsGet(id);if(!f)return;const t=cur,url=URL.createObjectURL(f.blob),isPdf=f.type==="application/pdf";
+  const v=document.createElement("div");v.className="viewer";v.setAttribute("role","dialog");v.setAttribute("aria-label",f.name);
+  v.innerHTML=`<div class="vtop"><button class="back" data-v="close" aria-label="關閉">${ico("x")}</button><b class="ttl" style="color:#fff">${esc(f.name)}</b></div>
+  <div class="vbody">${isPdf?`<div class="vpdf">${ico("pdf")}<p>PDF 文件</p><a class="btn pri" href="${url}" target="_blank" rel="noopener">打開 PDF</a></div>`:`<img src="${url}" alt="${esc(f.name)}">`}</div>
+  ${isPdf?"":`<p class="vtip">出示 QR code 時，記得把螢幕亮度調高。可以用兩指放大。</p>`}
+  <div class="vbar"><button data-v="share">${ico("share")}分享／存到手機</button><button data-v="move">${ico("folder")}換資料夾</button><button data-v="rename">${ico("edit")}改名</button><button data-v="del">${ico("x")}刪除</button></div>`;
+  document.body.appendChild(v);document.body.style.overflow="hidden";
+  const closeV=()=>{v.remove();URL.revokeObjectURL(url);document.body.style.overflow=""};
+  const esc2=e=>{if(e.key==="Escape"){closeV();removeEventListener("keydown",esc2)}};addEventListener("keydown",esc2);
+  v.addEventListener("click",async e=>{const b=e.target.closest("[data-v]");if(!b)return;const k=b.dataset.v;
+    if(k==="close")closeV();
+    else if(k==="share"){const ext=isPdf?".pdf":".jpg",file=new File([f.blob],f.name+ext,{type:f.type});
+      if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:f.name}).catch(()=>{});
+      else{const a=document.createElement("a");a.href=url;a.download=f.name+ext;document.body.appendChild(a);a.click();a.remove()}}
+    else if(k==="move"){closeV();open(`<h2>移到哪個資料夾？</h2><div class="list menu">${t.folders.map(x=>`<button type="button" class="item" data-f="${esc(x.id)}"><div class="ico" style="--cc:#2348d8">${ico("folder")}</div><div class="nm">${esc(x.name)}${x.id===f.folder?"（目前）":""}</div>${ico("chev")}</button>`).join("")}</div><button type="button" class="btn wide" data-s="cancel">取消</button>`,()=>{});
+      panel.querySelectorAll("[data-f]").forEach(x=>x.onclick=async()=>{f.folder=x.dataset.f;await fsPut(f);close();toast("已移動");fillWallet()})}
+    else if(k==="rename"){closeV();open(`<h2>改名</h2><label class="f">名稱<input type="text" id="wf-n" name="n" value="${esc(f.name)}"></label>${foot("")}`,fd=>{const n=String(fd.get("n")||"").trim();if(!n)return false;f.name=n;fsPut(f).then(fillWallet)})}
+    else if(k==="del"){closeV();confirmBox(`確定刪除「${esc(f.name)}」？刪除後無法復原。`,async()=>{await fsDel(f.id);toast("已刪除");fillWallet()})}
+  });
+}
+function folderForm(f){
+  const t=cur,isNew=!f;
+  open(`<h2>${isNew?"新資料夾":"資料夾設定"}</h2><label class="f">名稱<input type="text" id="wf-name" name="name" value="${esc(f?f.name:"")}" placeholder="例如：KKday 票券、兵役體檢、保險"></label>
+  ${isNew?`<div class="chips">${["Klook／KKday","交通票券","訂房確認","兵役體檢","保險","證件"].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("")}</div>`:""}${foot(isNew?"":"刪除資料夾")}`,fd=>{
+    const n=String(fd.get("name")||"").trim();if(!n){$("#wf-name").focus();return false}
+    if(isNew){const id="f-"+uid();mut(x=>x.folders.push({id,name:n}));wal.folder=id;render(true)}else mut(x=>{const z=x.folders.find(y=>y.id===f.id);if(z)z.name=n})});
+  panel.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("#wf-name").value=b.dataset.q});
+  if(!isNew)onDel(()=>{close();const cnt=wal.files.filter(x=>x.folder===f.id).length;confirmBox(`刪除資料夾「${esc(f.name)}」？${cnt?"裡面的 "+cnt+" 個檔案會一起刪除，無法復原。":"資料夾是空的。"}`,async()=>{for(const x of wal.files.filter(x=>x.folder===f.id))await fsDel(x.id);wal.folder="all";mut(x=>{x.folders=x.folders.filter(y=>y.id!==f.id)});toast("已刪除資料夾")})});
+}
+
 /* ---------- forms ---------- */
 function open(html,onSave){panel.innerHTML=html;sheet.hidden=false;panel.onsubmit=e=>{e.preventDefault();const r=onSave(new FormData(panel));if(r!==false)close()};const f=panel.querySelector("input:not([type=checkbox]),select");if(f&&matchMedia("(hover:hover)").matches)f.focus()}
 function close(){sheet.hidden=true;panel.innerHTML="";draft=null}
@@ -576,13 +662,15 @@ function stopForm(src,i,dayIdx){
   <label class="f">名稱<input type="text" id="s-name" name="name" value="${esc(s.name)}" placeholder="例如：清水寺"></label>
   <div class="two"><label class="f">類別<select id="s-cat" name="cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${s.cat===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
   <label class="f">放在<select id="s-where" name="where"><option value="w" ${where==="w"?"selected":""}>口袋清單</option>${t.days.map((d,k)=>`<option value="${k}" ${where===String(k)?"selected":""}>Day ${k+1} ${esc(dayLabel(t,k))}</option>`).join("")}</select></label></div>
-  <div class="two"><label class="f">指定抵達時間（留空自動接續）<input type="time" id="s-time" name="time" value="${esc(s.time)}"></label><label class="f">停留（分鐘）<input type="number" id="s-dur" name="dur" min="0" step="5" value="${esc(s.dur)}"></label></div>
+  <div class="three"><label class="f">幾點到<input type="time" id="s-time" name="time" value="${esc(s.time)}"></label><label class="f">待多久（分）<input type="number" id="s-dur" name="dur" min="0" step="5" value="${esc(s.dur)}"></label><label class="f">幾點走<input type="time" id="s-leave" name="leave" value="${esc(s.leave)}"></label></div>
+  <p class="note" style="margin:-4px 0 0">時間留空會依上一站自動接續；填了「幾點走」就以它為準。</p>
   <div class="two"><label class="f">預計花費（${esc(t.currency)}）<input type="number" id="s-cost" name="cost" min="0" value="${esc(s.cost)}"></label><label class="f">地址（選填）<input type="text" id="s-addr" name="addr" value="${esc(s.addr)}"></label></div>
   <label class="f">備註（必吃、營業時間、要預約…）<textarea id="s-note" name="note">${esc(s.note)}</textarea></label>
   ${foot(i==null?"":"刪除地點")}`,fd=>{
     const v=Object.fromEntries(fd);if(!v.name.trim()){$("#s-name").focus();return false}
     const moved=hasXY(draft)!==hasXY(s)||(hasXY(s)&&hasXY(draft)&&(Math.abs(s.lat-draft.lat)>1e-5||Math.abs(s.lng-draft.lng)>1e-5));
-    const n={...s,id:s.id||uid(),name:v.name.trim(),cat:v.cat,time:v.time,dur:num(v.dur),cost:num(v.cost),addr:v.addr,note:v.note,lat:hasXY(draft)?draft.lat:null,lng:hasXY(draft)?draft.lng:null,move:{...(s.move||{})}};
+    const ta=toMin(v.time),tl=toMin(v.leave);
+    const n={...s,id:s.id||uid(),name:v.name.trim(),cat:v.cat,time:v.time,leave:v.leave,dur:ta!=null&&tl!=null&&tl>=ta?tl-ta:num(v.dur),cost:num(v.cost),addr:v.addr,note:v.note,lat:hasXY(draft)?draft.lat:null,lng:hasXY(draft)?draft.lng:null,move:{...(s.move||{})}};
     if(moved)delete n.move.routes;
     if(v.where!==where&&i!=null){delete n.done;delete n.move.routes}
     mut(x=>{const from=src==="w"?x.wish:x.days[dd].stops,to=v.where==="w"?x.wish:x.days[+v.where].stops;
@@ -602,6 +690,26 @@ function stopForm(src,i,dayIdx){
     if(!p){msg.className="err";msg.textContent="看不懂這個連結，改用上面的搜尋比較快。";return}
     setXY(p,"已讀到位置");if(p.name&&!$("#s-name").value)$("#s-name").value=p.name});
   if(i!=null)onDel(()=>{close();if(R.v==="stop")go("t/"+t.id+"/plan");mut(x=>{(src==="w"?x.wish:x.days[dd].stops).splice(i,1)},"已刪除「"+s.name+"」")});
+}
+function timeForm(d,i){
+  const t=cur,s=t.days[d].stops[i],r=plan(t,t.days[d])[i],prevEnd=i>0?(()=>{const p=plan(t,t.days[d])[i-1];return p.e!=null?p.e+(p.mm||0):null})():toMin(t.days[d].startTime||"09:00");
+  open(`<h2>${esc(s.name)} 的時間</h2>
+  <p class="note" style="margin:0">照前面的行程，大約 <b class="num">${fmt(prevEnd)||"—"}</b> 會到這裡。不想固定時間的欄位留空，就會自動接續。</p>
+  <label class="f">幾點到（留空＝接續上一站）<input type="time" id="tm-a" name="time" value="${esc(s.time)}"></label>
+  <label class="f">待多久（分鐘）<input type="number" id="tm-d" name="dur" min="0" step="5" value="${esc(r.stay||s.dur||"")}"></label>
+  <div class="chips">${[15,30,45,60,90,120,180].map(m=>`<button type="button" data-q="${m}">${dur(m)}</button>`).join("")}</div>
+  <label class="f">幾點走（填了就以它為準）<input type="time" id="tm-l" name="leave" value="${esc(s.leave)}"></label>
+  <div id="tm-sum" class="hint"></div>${foot("")}`,fd=>{
+    const v=Object.fromEntries(fd),ta=toMin(v.time),tl=toMin(v.leave);
+    const a0=ta??prevEnd;if(tl!=null&&a0!=null&&tl<a0){$("#tm-sum").className="err";$("#tm-sum").textContent="出發時間比抵達還早，請再確認。";return false}
+    mut(x=>{const z=x.days[d].stops[i];z.time=v.time;z.leave=v.leave;z.dur=tl!=null&&a0!=null?tl-a0:num(v.dur)});toast("時間已更新，後面的行程跟著調整");});
+  const A=$("#tm-a"),D=$("#tm-d"),Lv=$("#tm-l"),sum=$("#tm-sum");
+  const show=()=>{const a=toMin(A.value)??prevEnd,l=toMin(Lv.value),dd=num(D.value);sum.className="hint";
+    if(a==null){sum.textContent="";return}
+    if(l!=null){if(l<a){sum.className="err";sum.textContent="出發時間比抵達還早";return}D.value=l-a;sum.textContent=`${fmt(a)} 到，待 ${dur(l-a)}，${fmt(l)} 走`}
+    else sum.textContent=`${fmt(a)} 到，待 ${dur(dd)}，${fmt(a+dd)} 走`};
+  [A,Lv].forEach(x=>x.addEventListener("input",show));D.addEventListener("input",()=>{Lv.value="";show()});
+  panel.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{D.value=b.dataset.q;Lv.value="";show()});show();
 }
 function dayForm(){
   const t=cur,d=t.days[day];
@@ -680,7 +788,7 @@ async function runNear(center,src){
 }
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest("[data-s=cancel]"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)close()});
-addEventListener("hashchange",()=>{const p=parseHash();if(p.id!==R.id){near.res=null;near.center=null;mapDay=-1;const t=trips[p.id];day=0;if(t){const st=status(t);if(st.k==="live")day=st.d}}render()});
+addEventListener("hashchange",()=>{const p=parseHash();if(p.id!==R.id){wal.folder="all";near.res=null;near.center=null;mapDay=-1;const t=trips[p.id];day=0;if(t){const st=status(t);if(st.k==="live")day=st.d}}render()});
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b||!(app.contains(b)||topl.contains(b)))return;const a=b.dataset.a,i=b.dataset.i==null?null:+b.dataset.i,t=cur;
   const A={
@@ -689,8 +797,9 @@ document.addEventListener("click",e=>{
     backup:()=>{const d=ymd(new Date());download("旅程手帳備份-"+d+".json",{app:"tripbook",version:2,saved:d,trips});try{localStorage.setItem("tripbook.backup",d)}catch(e){}render(true)},
     day:()=>{day=i;render(true)},addday:()=>{mut(x=>x.days.push({stops:[],startTime:"09:00"}));day=t.days.length-1;render(true)},
     tmenu:()=>tripMenu(b.dataset.id),
+    wfolder:()=>{wal.folder=b.dataset.k;render(true)},wnewf:()=>folderForm(null),wfset:()=>folderForm(t.folders.find(f=>f.id===wal.folder)),wview:()=>viewFile(b.dataset.id),
     tripedit:()=>tripForm(t),dayedit:dayForm,add:()=>stopForm("d",null),
-    editstop:()=>stopForm("d",R.i,R.d),donehere:()=>mut(x=>{const s=x.days[R.d].stops[R.i];s.done=!s.done}),
+    editstop:()=>stopForm("d",R.i,R.d),stoptime:()=>timeForm(R.d,R.i),fixloc:()=>stopForm("d",i,R.d),donehere:()=>mut(x=>{const s=x.days[R.d].stops[R.i];s.done=!s.done}),
     done:()=>mut(x=>{const s=x.days[day].stops[i];s.done=!s.done}),
     opt:()=>{const d=t.days[day],before=dayKm(d),r=optimize(d.stops);if(!r){toast("需要第一站和至少 2 個其他地點有位置才能排");return}
       if(r.map(s=>s.id).join()===d.stops.map(s=>s.id).join()){toast("目前已經是最順的順序");return}
@@ -724,7 +833,8 @@ document.addEventListener("click",e=>{
   };
   if(A[a]){e.preventDefault();A[a]()}
 });
-app.addEventListener("change",e=>{const b=e.target;if(b.dataset.a==="pk"){const i=+b.dataset.i;mut(x=>{x.packing[i].done=b.checked})}});
+app.addEventListener("change",e=>{const b=e.target;if(b.dataset.a==="pk"){const i=+b.dataset.i;mut(x=>{x.packing[i].done=b.checked})}
+  if(b.id==="wal-in"&&b.files.length){const fl=[...b.files];b.value="";addFiles(fl)}});
 app.addEventListener("focusout",e=>{if(e.target.id==="memo"&&cur&&e.target.value!==(cur.notes||"")){const v=e.target.value;mut(x=>{x.notes=v});toast("備忘已儲存")}});
 app.addEventListener("submit",e=>{
   if(e.target.id==="pkform"){e.preventDefault();const v=$("#pknew").value.trim(),c=$("#pkcat").value;if(!v)return;mut(x=>x.packing.push({t:v,done:false,cat:c}));setTimeout(()=>{const n=$("#pknew");if(n){n.focus();$("#pkcat").value=c}})}
