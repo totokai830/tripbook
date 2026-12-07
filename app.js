@@ -296,8 +296,8 @@ function mountMaps(){
     if(kind==="day")addStops(cur.days[day].stops,null,true);
     else if(kind==="all")cur.days.forEach((d,i)=>{if(mapDay<0||mapDay===i)addStops(d.stops,DAYC[i%DAYC.length],false)});
     else if(kind==="stop"){const d=+el.dataset.d,i=+el.dataset.i,st=cur.days[d].stops;[i-1,i,i+1].forEach(k=>{const s=st[k];if(hasXY(s))mark(s,k+1,k===i?(CATS[s.cat]||CATS.sight)[1]:"#8a94ad")})}
-    else if(kind==="route"){const d=+el.dataset.d,i=+el.dataset.i,a=cur.days[d].stops[i],z=cur.days[d].stops[i+1];if(hasXY(a))mark(a,"A","#2348d8");if(hasXY(z))mark(z,"B","#d9462a");
-      const tab=rs.tab,rt=a.move.routes&&a.move.routes[rkey(tab,rs.tf)];
+    else if(kind==="route"){const d=+el.dataset.d,i=+el.dataset.i,a0=cur.days[d].stops[i],a=routeA(a0),z=cur.days[d].stops[i+1];if(hasXY(a))mark(a,"A","#2348d8");if(hasXY(z))mark(z,"B","#d9462a");
+      const tab=rs.tab,rt=routeRt(a0);
       if(tab==="transit"&&rt&&rt.opts&&rt.opts[rs.open]){rt.opts[rs.open].legs.forEach(l=>{if(l.g.length>1){L.polyline(l.g,{color:l.m==="WALK"?"#5a6684":(l.c||"#2348d8"),weight:l.m==="WALK"?4:6,opacity:.9,dashArray:l.m==="WALK"?"2 8":null}).addTo(m);l.g.forEach(p=>b.push(p))}})}
       else if(tab!=="transit"&&rt&&rt.g&&rt.g.length>1){L.polyline(rt.g,{color:"#2348d8",weight:6,opacity:.85}).addTo(m);rt.g.forEach(p=>b.push(p))}
       else if(hasXY(a)&&hasXY(z))L.polyline([[+a.lat,+a.lng],[+z.lat,+z.lng]],{color:"#8a94ad",weight:3,dashArray:"6 8"}).addTo(m)}
@@ -398,12 +398,17 @@ function vStop(t){
   ${i>0?`<div class="sect"><h3>怎麼過來</h3><div class="list">${segCard(i-1,"從上一站「"+esc(st[i-1].name)+"」過來")}</div></div>`:""}`;
 }
 const curTabX=(a,r)=>tabOf(modeOf(a,r.dist));
+const meStop=()=>rs.me?{name:"我現在的位置",lat:rs.me.lat,lng:rs.me.lng,me:1}:null;
+const routeA=a=>rs.from==="me"&&rs.me?meStop():a;
+const routeRt=a=>rs.from==="me"?rs.live[rkey(rs.tab,rs.tf)]:a.move.routes&&a.move.routes[rkey(rs.tab,rs.tf)];
 function vRoute(t){
-  const d=R.d,i=R.i,a=t.days[d].stops[i],b=t.days[d].stops[i+1],rows=plan(t,t.days[d]),r=rows[i];
-  const key=t.id+"|"+a.id+"|"+b.id;if(rs.key!==key){const tf=a.move.tf||"all",x=a.move.routes&&a.move.routes[TK[tf]];rs={key,tab:tabOf(r.mode),tf,busy:false,err:"",open:x&&x.pick||0,when:"plan"}}
-  const tab=rs.tab,rt=a.move.routes&&a.move.routes[rkey(tab,rs.tf)],usingThis=tab==="transit"?(curTabX(a,r)==="transit"&&(a.move.tf||"all")===rs.tf):curTabX(a,r)===tab,both=hasXY(a)&&hasXY(b),tz=tripTz(t);
+  const d=R.d,i=R.i,a0=t.days[d].stops[i],b=t.days[d].stops[i+1],rows=plan(t,t.days[d]),r0=rows[i];
+  const key=t.id+"|"+a0.id+"|"+b.id;if(rs.key!==key){const tf=a0.move.tf||"all",x=a0.move.routes&&a0.move.routes[TK[tf]];rs={key,tab:tabOf(r0.mode),tf,busy:false,err:"",open:x&&x.pick||0,when:"plan",from:"prev",me:null,live:{}}}
+  const me=rs.from==="me",a=routeA(a0),r=me?{...r0,dist:hasXY(b)?km(a,b):null,e:null,mm:null}:r0;
+  const tab=rs.tab,rt=routeRt(a0),usingThis=!me&&(tab==="transit"?(curTabX(a0,r0)==="transit"&&(a0.move.tf||"all")===rs.tf):curTabX(a0,r0)===tab),both=hasXY(a)&&hasXY(b),tz=tripTz(t);
   let body="";
-  if(!both)body=`<div class="card"><h3>${[a,b].filter(x=>!hasXY(x)).map(x=>"「"+esc(x.name)+"」").join("、")}還沒有位置</h3><p class="note" style="margin:0">兩個地點都要有位置才能查路線，跟距離遠近無關。補上位置後，大眾運輸、步行、單車、開車都能查。</p><div class="row">${[[a,i],[b,i+1]].filter(x=>!hasXY(x[0])).map(x=>`<button class="btn pri" data-a="fixloc" data-i="${x[1]}">${ico("search")}替「${esc(x[0].name)}」找位置</button>`).join("")}</div></div>`;
+  if(me&&!rs.me)body=`<div class="empty">${rs.busy?"定位中…":esc(rs.err||"按上面「我現在的位置」開始定位。")}</div>`;
+  else if(!both)body=`<div class="card"><h3>${[a,b].filter(x=>!hasXY(x)).map(x=>"「"+esc(x.name)+"」").join("、")}還沒有位置</h3><p class="note" style="margin:0">兩個地點都要有位置才能查路線，跟距離遠近無關。補上位置後，大眾運輸、步行、單車、開車都能查。</p><div class="row">${[[a,i],[b,i+1]].filter(x=>!hasXY(x[0])).map(x=>`<button class="btn pri" data-a="fixloc" data-i="${x[1]}">${ico("search")}替「${esc(x[0].name)}」找位置</button>`).join("")}</div></div>`;
   else if(rs.busy)body=`<div class="empty">正在查詢路線…</div>`;
   else if(rs.err&&!rt)body=`<div class="empty">${esc(rs.err)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-a="rfetch">再試一次</button></div></div>`;
   else if(!rt)body=`<div class="empty">${online()?"還沒查過這段路線。":"離線中，這段路線還沒存下來。連上網路後再查。"}${online()?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-a="rfetch">查詢路線</button></div>`:""}</div>`;
@@ -413,7 +418,7 @@ function vRoute(t){
       body=`<div class="list">${rt.opts.map((x,k)=>`<button class="opt" aria-pressed="${k===rs.open}" data-a="ropen" data-i="${k}"><div class="row between"><span class="big">${dur(x.dur/60)}</span><span class="num">${hm(x.st,tz)} → ${hm(x.et,tz)}</span></div>
       <div class="chain">${x.legs.map(l=>l.m==="WALK"?`<span class="note">${ico("walk")}${Math.max(1,Math.round(l.dur/60))}</span>`:lineBadge(l)).join('<span class="note">›</span>')}</div>
       <div class="note">${x.tr?"轉乘 "+x.tr+" 次":"不用轉乘"} · 步行 ${dur(x.legs.filter(l=>l.m==="WALK").reduce((s,l)=>s+l.dur,0)/60)}${k===(rt.pick||0)&&usingThis?' · <b style="color:var(--sky)">目前使用</b>':""}</div></button>`).join("")}</div>
-      <div class="card"><div class="row between"><h3>方案 ${rs.open+1} 怎麼搭</h3>${(rt.pick||0)!==rs.open||!usingThis?`<button class="btn sm pri" data-a="ruse">使用這個方案</button>`:'<span class="chip ok">目前使用</span>'}</div>
+      <div class="card"><div class="row between"><h3>方案 ${rs.open+1} 怎麼搭</h3>${me?"":(rt.pick||0)!==rs.open||!usingThis?`<button class="btn sm pri" data-a="ruse">使用這個方案</button>`:'<span class="chip ok">目前使用</span>'}</div>
       <ol class="legs">${o.legs.map(l=>{
         if(l.m==="WALK")return`<li class="leg walk"><span class="lt">${hm(l.st,tz)}</span><span class="lr"><span class="dot"></span></span><div class="lb"><b>${esc(l.from.n)}</b><span class="note">${ico("walk")} 步行 ${dur(Math.max(1,l.dur/60))}${l.dist?"（"+fmtM(l.dist)+"）":""}，到「${esc(l.to.n)}」</span>${l.steps.length?`<details><summary>看走法（${l.steps.length} 步）</summary><ol>${l.steps.map(x=>`<li>${esc(x.t)}${x.d?" "+fmtM(x.d):""}</li>`).join("")}</ol></details>`:""}</div></li>`;
         const lm=LM[l.m]||["交通","transit"];
@@ -425,32 +430,35 @@ function vRoute(t){
       <li class="leg"><span class="lt">${hm(o.et,tz)}</span><span class="lr"><span class="dot" style="border-color:var(--coral)"></span></span><div class="lb"><b>抵達 ${esc(b.name)}</b></div></li></ol></div>`}
   } else {
     if(rt.none)body=`<div class="empty">找不到${TABMODE[tab][0]}路線，請用 Google 地圖查。</div>`;
-    else body=`<div class="card"><div class="row between"><div><div class="total">${dur(rt.dur/60)}</div><div class="note">${TABMODE[tab][0]} · ${fmtM(rt.dist)}</div></div>${!usingThis||num(a.move.min)!==Math.round(rt.dur/60)?`<button class="btn sm pri" data-a="ruse">使用這個方式</button>`:'<span class="chip ok">目前使用</span>'}</div>
+    else body=`<div class="card"><div class="row between"><div><div class="total">${dur(rt.dur/60)}</div><div class="note">${TABMODE[tab][0]} · ${fmtM(rt.dist)}</div></div>${me?"":!usingThis||num(a0.move.min)!==Math.round(rt.dur/60)?`<button class="btn sm pri" data-a="ruse">使用這個方式</button>`:'<span class="chip ok">目前使用</span>'}</div>
     <ol class="steps">${rt.steps.map(x=>`<li><span class="ar">${esc(x.a)}</span><span>${esc(x.t)}</span><em>${x.d?fmtM(x.d):""}</em></li>`).join("")}</ol></div>`;
   }
   const date=dayDate(t,d),whenTxt=date&&r.e!=null?dayLabel(t,d)+" "+fmt(r.e):"現在";
-  return`<div class="card"><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#2348d8;color:#fff">A</span><b style="flex:1">${esc(a.name)}</b></div><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#d9462a;color:#fff">B</span><b style="flex:1">${esc(b.name)}</b></div>
-  <div class="note">${r.dist!=null?"直線 "+fmtKm(r.dist)+" · ":""}${r.e!=null?"預計 "+fmt(r.e)+" 出發":""}${r.mm!=null&&r.e!=null?"，約 "+fmt(r.e+r.mm)+" 到":""}</div></div>
+  const arr=r.mm!=null&&r.e!=null?r.e+r.mm:null,plus=arr!=null&&Math.floor(arr/1440)>Math.floor(r.e/1440)?"（隔天）":"";
+  return`<div class="chips sm" role="group" aria-label="從哪裡出發"><span class="note" style="align-self:center;flex:none">從哪出發</span><button aria-pressed="${!me}" data-a="rfrom" data-k="prev">上一站「${esc(a0.name)}」</button><button aria-pressed="${me}" data-a="rfrom" data-k="me">${ico("near")}我現在的位置</button></div>
+  <div class="card"><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#2348d8;color:#fff">A</span><b style="flex:1">${esc(a.name)}</b>${me&&rs.me?`<button class="btn sm ghost" data-a="rfrom" data-k="me">重新定位</button>`:""}</div><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="chip" style="background:#d9462a;color:#fff">B</span><b style="flex:1">${esc(b.name)}</b></div>
+  <div class="note">${r.dist!=null?"直線 "+fmtKm(r.dist)+" · ":""}${r.e!=null?"預計 "+fmt(r.e)+" 出發":""}${arr!=null?"，約 "+fmt(arr)+plus+" 到":""}${me&&rs.me?"從你剛剛定位的地方出發（誤差約 "+Math.round(rs.me.acc||0)+" m）":""}</div>${me&&r.dist>300?`<div class="chip warn" style="white-space:normal">你現在離「${esc(b.name)}」很遠，大概還沒到當地。到了當地再用這個選項比較準。</div>`:""}</div>
   <div class="modes" role="group" aria-label="交通方式">${Object.entries(TABMODE).map(([k,v])=>`<button aria-pressed="${tab===k}" data-a="rtab" data-k="${k}">${ico(v[1])}${v[0]}</button>`).join("")}</div>
   ${tab==="transit"&&both?`<div class="seg3" role="group" aria-label="大眾運輸種類">${Object.entries(TFN).map(([k,v])=>`<button aria-pressed="${rs.tf===k}" data-a="rtf" data-k="${k}">${v}</button>`).join("")}</div>`:""}
-  ${tab==="transit"&&both&&online()?`<div class="chips sm"><span class="note" style="align-self:center;flex:none">出發時間</span><button aria-pressed="${rs.when==="plan"}" data-a="rwhen" data-k="plan">依行程時間（${esc(whenTxt)}）</button><button aria-pressed="${rs.when==="now"}" data-a="rwhen" data-k="now">現在出發</button></div>`:""}
+  ${tab==="transit"&&both&&online()&&!me?`<div class="chips sm"><span class="note" style="align-self:center;flex:none">出發時間</span><button aria-pressed="${rs.when==="plan"}" data-a="rwhen" data-k="plan">依行程時間（${esc(whenTxt)}）</button><button aria-pressed="${rs.when==="now"}" data-a="rwhen" data-k="now">現在出發</button></div>`:""}
   ${body}
   ${both?`<div class="card"><div class="row between"><h3>路線地圖</h3><button class="btn sm" data-a="livetoggle">${ico("near")}${watchId!=null?"停止定位":"顯示我的位置"}</button></div><div class="fig mid" data-map="route" data-d="${d}" data-i="${i}"></div>${watchId!=null?`<div class="live"><i></i><span id="livetxt" data-lat="${b.lat}" data-lng="${b.lng}" data-name="${esc(b.name)}">定位中…</span></div>`:""}
   <p class="note" style="margin:0">沒網路時，存下來的路線和你的位置（藍點）照樣會顯示。看過的地圖區域會存在手機裡，出發前把這段地圖放大看一遍最保險。</p></div>`:""}
-  <div class="row"><a class="btn" href="${esc(gmNav(a,b,tab==="transit"?"transit":tab))}" target="_blank" rel="noopener">${ico("nav")}在 Google 地圖查</a>${rt&&online()?`<button class="btn ghost" data-a="rfetch">重新查詢</button>`:""}</div>
-  <p class="note" style="margin:0">${rt?"這段路線存於 "+ago(rt.at)+"，離線也能看。":""}${tab==="transit"?"大眾運輸資料來自 Transitous（社群維護的開放時刻表，部分城市沒有資料）。時間是當地時間。":"路線資料來自 OpenStreetMap（FOSSGIS 路線服務）。"}</p>`;
+  <div class="row"><a class="btn" href="${esc(gmNav(me?null:a,b,tab==="transit"?"transit":tab))}" target="_blank" rel="noopener">${ico("nav")}在 Google 地圖查</a>${rt&&online()?`<button class="btn ghost" data-a="rfetch">重新查詢</button>`:""}</div>
+  <p class="note" style="margin:0">${me?"從目前位置查的路線只是臨時查看，不會存進行程。":rt?"這段路線存於 "+ago(rt.at)+"，離線也能看。":""}${tab==="transit"?"大眾運輸資料來自 Transitous（社群維護的開放時刻表，部分城市沒有資料）。時間是當地時間。":"路線資料來自 OpenStreetMap（FOSSGIS 路線服務）。"}</p>`;
 }
 function autoRoute(){
-  const a=cur.days[R.d].stops[R.i],b=cur.days[R.d].stops[R.i+1];
-  if(rs.busy||rs.err||!hasXY(a)||!hasXY(b)||!online())return;
-  if(a.move.routes&&a.move.routes[rkey(rs.tab,rs.tf)])return;
+  const a0=cur.days[R.d].stops[R.i],a=routeA(a0),b=cur.days[R.d].stops[R.i+1];
+  if(rs.busy||rs.err||(rs.from==="me"&&!rs.me)||!hasXY(a)||!hasXY(b)||!online())return;
+  if(routeRt(a0))return;
   fetchRoute();
 }
 async function fetchRoute(){
-  const t=cur,d=R.d,i=R.i,a=t.days[d].stops[i],b=t.days[d].stops[i+1],tab=rs.tab,tf=rs.tf,key=rs.key,when=rs.when;
+  const t=cur,d=R.d,i=R.i,a0=t.days[d].stops[i],me=rs.from==="me",a=routeA(a0),b=t.days[d].stops[i+1],tab=rs.tab,tf=rs.tf,key=rs.key,when=me?"now":rs.when;
   rs.busy=true;rs.err="";render(true);
   try{const data=tab==="transit"?await fetchTransit(a,b,await departAt(t,d,i,when),tf):await fetchStreet(tab,a,b);
-    const tt=trips[t.id],s=tt&&tt.days[d]&&tt.days[d].stops.find(x=>x.id===a.id);
+    if(me){if(rs.key===key){rs.live[rkey(tab,tf)]=data;rs.open=0;rs.busy=false;if(R.v==="route")render(true)}return}
+    const tt=trips[t.id],s=tt&&tt.days[d]&&tt.days[d].stops.find(x=>x.id===a0.id);
     if(s){s.move.routes={...(s.move.routes||{}),[rkey(tab,tf)]:data};if(rs.key===key)rs.open=0;save(tt,true)}}
   catch(e){if(rs.key===key)rs.err=online()?"路線服務暫時沒有回應，稍後再試，或用 Google 地圖查。":"離線中，連上網路才能查新路線。"}
   if(rs.key===key){rs.busy=false;if(R.v==="route")render(true)}
@@ -679,9 +687,10 @@ function stopForm(src,i,dayIdx){
       if(i!=null&&v.where===where)from.splice(i,1,n);else{if(i!=null)from.splice(i,1);to.push(n)}});
     if(v.where!==where){toast(v.where==="w"?"已放進口袋清單":"已放到 Day "+(+v.where+1));if(R.v==="stop")go("t/"+t.id+"/plan")}
   });
-  const msg=$("#s-loc-msg"),setXY=(p,label)=>{draft={lat:p.lat,lng:p.lng};msg.className="hint";msg.textContent=label};
+  const nb=(()=>{const st=src!=="w"&&t.days[dd]?t.days[dd].stops:[];return(i!=null?[st[i-1],st[i+1]]:[st[st.length-1]]).find(hasXY)||tripLoc(t,dd)})();
+  const msg=$("#s-loc-msg"),setXY=(p,label)=>{draft={lat:p.lat,lng:p.lng};const far=nb&&km(p,nb)>150;msg.className=far?"err":"hint";msg.textContent=label+(far?`（注意：離這趟旅程其他地點約 ${fmtKm(km(p,nb))}，確定是這裡嗎？）`:"")};
   const find=async()=>{const q=$("#s-q").value.trim();if(!q)return;msg.className="note";msg.textContent="搜尋中…";
-    try{const r=await searchPlace(q,myPos||tripLoc(t,dd));msg.textContent="點選結果帶入：";resultsUI(r,$("#s-res"),p=>{setXY(p,"已帶入「"+p.name+"」的位置");$("#s-name").value=p.name;if(p.addr)$("#s-addr").value=p.addr;$("#s-res").innerHTML=""})}
+    try{const r=await searchPlace(q,myPos&&(!nb||km(myPos,nb)<100)?myPos:nb);msg.textContent="點選結果帶入：";resultsUI(r,$("#s-res"),p=>{setXY(p,"已帶入「"+p.name+"」的位置");$("#s-name").value=p.name;if(p.addr)$("#s-addr").value=p.addr;$("#s-res").innerHTML=""})}
     catch(e){msg.className="err";msg.textContent=online()?"搜尋失敗，稍後再試":"離線中，連上網路才能搜尋。可以先只填名稱。"}};
   $("#s-find").onclick=find;$("#s-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find()}});
   $("#s-here").onclick=async()=>{msg.className="note";msg.textContent="定位中…";try{await locate();setXY(myPos,"已用你目前的位置")}catch(e){msg.className="err";msg.textContent=e.message}};
@@ -811,6 +820,9 @@ document.addEventListener("click",e=>{
     rtab:()=>{const s=t.days[R.d].stops[R.i];rs.tab=b.dataset.k;rs.err="";const x=s.move.routes&&s.move.routes[rkey(rs.tab,rs.tf)];rs.open=x&&x.pick||0;render(true)},
     rtf:()=>{const s=t.days[R.d].stops[R.i];rs.tf=b.dataset.k;rs.err="";const x=s.move.routes&&s.move.routes[rkey("transit",rs.tf)];rs.open=x&&x.pick||0;render(true)},
     rwhen:()=>{rs.when=b.dataset.k;rs.err="";fetchRoute()},
+    rfrom:async()=>{rs.err="";rs.open=0;if(b.dataset.k==="prev"){rs.from="prev";const x=t.days[R.d].stops[R.i];const y=x.move.routes&&x.move.routes[rkey(rs.tab,rs.tf)];rs.open=y&&y.pick||0;render(true);return}
+      rs.from="me";rs.busy=true;render(true);const key=rs.key;
+      try{const p=await locate();if(rs.key!==key)return;rs.me={...p};rs.live={};rs.busy=false;render(true)}catch(e){if(rs.key!==key)return;rs.busy=false;rs.err=e.message;render(true)}},
     rfetch:()=>{rs.err="";fetchRoute()},
     ropen:()=>{rs.open=i;render(true)},
     ruse:()=>{const tab=rs.tab,k=rs.open,tf=rs.tf;mut(x=>{const s=x.days[R.d].stops[R.i],rt=s.move.routes[rkey(tab,tf)];
