@@ -4,7 +4,7 @@
 "use strict";
 {
 /* ---------- icons & constants ---------- */
-const P={sight:"M4 8h3l2-3h6l2 3h3v11H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7",food:"M7 3v18 M4.5 3v5a2.5 2.5 0 0 0 5 0V3 M17 21V3c-2.5 1.5-3 6-3 9h3",stay:"M3 19V6 M3 15h18v4 M21 15v-2.5a3 3 0 0 0-3-3h-7V15 M7 12.5a1.5 1.5 0 1 0 0-.01",move:"M4 7h16v3.5a1.8 1.8 0 0 0 0 3.6V18H4v-3.9a1.8 1.8 0 0 0 0-3.6z M14 7v11",shop:"M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2",act:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",etc:"M5 12h.01 M12 12h.01 M19 12h.01",
+const P={note:"M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5",alert:"M12 3 2 20h20z M12 10v4 M12 17v.5",sight:"M4 8h3l2-3h6l2 3h3v11H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7",food:"M7 3v18 M4.5 3v5a2.5 2.5 0 0 0 5 0V3 M17 21V3c-2.5 1.5-3 6-3 9h3",stay:"M3 19V6 M3 15h18v4 M21 15v-2.5a3 3 0 0 0-3-3h-7V15 M7 12.5a1.5 1.5 0 1 0 0-.01",move:"M4 7h16v3.5a1.8 1.8 0 0 0 0 3.6V18H4v-3.9a1.8 1.8 0 0 0 0-3.6z M14 7v11",shop:"M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2",act:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",etc:"M5 12h.01 M12 12h.01 M19 12h.01",
 walk:"M13 4.5a1.5 1.5 0 1 0 0-.01 M10 21l2-6 3 3v3 M12 15l-1-5 4 2 2 3 M11 10l-3 2v3",train:"M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z M6 10h12 M9 14h.01 M15 14h.01 M8 21l2-3 M16 21l-2-3",bus:"M5 4h14v13H5z M5 11h14 M8 17v3 M16 17v3 M8 14h.01 M16 14h.01",car:"M4 16v-4l2-5h12l2 5v4z M4 16v3 M20 16v3 M7.5 13h.01 M16.5 13h.01",plane:"M2 13l20-8-6 16-4-6z M12 15l4-6",boat:"M3 16l2 5h14l2-5z M12 3v13 M12 4l6 9h-6",bike:"M6 18a3 3 0 1 0 0-.01 M18 18a3 3 0 1 0 0-.01 M6 18l4-8h6l2 8 M10 10L9 7H7 M12 18l3-8",transit:"M6 3h12v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z M6 10h12 M9 14h.01 M15 14h.01 M8 21l2-3 M16 21l-2-3",
 plan:"M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",near:"M12 2v3 M12 19v3 M2 12h3 M19 12h3 M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 13a1 1 0 1 0 0-2",wish:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z",money:"M3 6h18v12H3z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6",pack:"M4 8h16v12H4z M9 8V5h6v3 M9 12v4 M15 12v4",info:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",book:"M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5 2 2 0 0 0 2 2.5h14 M8 7h8",more:"M4 6h16 M4 12h16 M4 18h16",wallet:"M3 8a2 2 0 0 1 2-2h14v13H5a2 2 0 0 1-2-2z M3 8l13-4v2 M15 12.5h3",folder:"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",img:"M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15 9.5a1 1 0 1 0 0-.01",pdf:"M6 3h9l4 4v14H6z M14 3v5h5 M9 14h1.5a1.5 1.5 0 0 0 0-3H9v6",share:"M12 15V3 M8 7l4-4 4 4 M5 12v8h14v-8",
 pin:"M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z M12 11a2 2 0 1 0 0-.01",check:"M5 12l5 5 9-10",x:"M6 6l12 12 M18 6L6 18",plus:"M12 5v14 M5 12h14",magic:"M4 20L15 9 M14 4v3 M19 9h3 M17.5 5.5l2-2 M12.5 6.5L11 5 M17.5 12.5l1.5 1.5",copy:"M8 8h12v12H8z M4 16V4h12",edit:"M4 20h4L19 9l-4-4L4 16z",search:"M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13 M15.5 15.5L21 21",save:"M12 3v12 M7 10l5 5 5-5 M4 20h16",nav:"M3 11l18-8-8 18-2-8z",chev:"M9 6l6 6-6 6",back:"M15 6l-6 6 6 6",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2",offline:"M12 3v12 M7 10l5 5 5-5 M5 21h14",
@@ -74,7 +74,7 @@ function parseLoc(txt){
 }
 function norm(t){
   t.days=Array.isArray(t.days)&&t.days.length?t.days:[{stops:[]}];
-  t.days.forEach(d=>{d.stops=Array.isArray(d.stops)?d.stops:[];d.stops.forEach(s=>{s.id=s.id||uid();s.move=s.move||{}})});
+  t.days.forEach(d=>{d.stops=Array.isArray(d.stops)?d.stops:[];d.stops.forEach(s=>{s.id=s.id||uid();s.move=s.move||{}});if(!Array.isArray(d.notes))d.notes=[]});
   ["wish","packing","expenses","bookings"].forEach(k=>{if(!Array.isArray(t[k]))t[k]=[]});
   t.wish.forEach(s=>{s.id=s.id||uid();s.move=s.move||{}});
   t.members=Array.isArray(t.members)&&t.members.length?t.members:["我"];
@@ -373,14 +373,17 @@ function vPlan(t){
     <div class="rail"><button class="pin" data-a="done" data-i="${i}" aria-label="${s.done?"取消已去":"標記已去"}">${ico(s.done?"check":s.cat||"sight")}</button></div>
     <a class="scard" href="${tpath("stop",day,i)}" style="text-decoration:none"><span class="nm"><span>${esc(s.name||"未命名地點")}</span>${i===nextI?'<span class="chip live">下一站</span>':ico("chev")}</span>
     <span class="meta"><b style="color:${c[1]}">${c[0]}</b>${r.stay?`<span>停留 ${dur(r.stay)}</span>`:""}${num(s.cost)?`<span class="num">${esc(money(num(s.cost),t.currency))}</span>`:""}</span>${s.time||s.leave||r.late||!hasXY(s)?`<span class="flags">${s.time?`<span class="chip">固定 ${esc(s.time)} 抵達</span>`:""}${s.leave?`<span class="chip">固定 ${esc(s.leave)} 出發</span>`:""}${r.late?`<span class="chip warn">時間太趕，可能晚到 ${dur(r.late)}</span>`:""}${!hasXY(s)?'<span class="chip warn">沒有位置，點進去補上</span>':""}</span>`:""}
-    ${s.note?`<span class="memo note">${esc(s.note)}</span>`:""}</a>${seg}</li>`}).join("");
+    ${s.note?`<span class="memo ${s.imp?"imp":"note"}">${s.imp?ico("alert"):""}${esc(s.note)}</span>`:""}</a>${seg}</li>`}).join("");
+  const notes=[...(d.notes||[])].map((n,k)=>({...n,k})).sort((x,y)=>(y.imp?1:0)-(x.imp?1:0));
+  const nb=notes.length?`<div class="dnotes">${notes.map(n=>`<button class="dnote${n.imp?" imp":""}" data-a="dnote" data-i="${n.k}">${ico(n.imp?"alert":"note")}<span>${n.imp?"<b>重要</b>":""}${esc(n.text)}</span></button>`).join("")}</div>`:"";
   return`<div class="cover thero" style="--tc:${hue(t)}">${land(t)}<div class="tx"><div class="row between"><span class="chip ${st.k==="live"?"live":""}">${esc(st.txt)}</span><button class="btn sm" data-a="tripedit" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff">${ico("edit")}編輯</button></div>
   <h1>${esc(t.title||"未命名旅程")}</h1><div>${esc(t.place||"")}${t.start?" · "+esc(t.start)+(endD?" – "+ymd(endD):""):""}</div>
   <div class="stats"><span><b>${t.days.length}</b>天</span><span><b>${nStops}</b>個地點</span><span><b>${esc(money(budget,""))}</b>預算 ${esc(t.currency)}</span></div>${strip}</div></div>
   ${dayStrip(t)}
   <div class="dayhead"><div><h2>Day ${day+1}${d.title?"・"+esc(d.title):""}</h2><div class="note">${esc(dayLabel(t,day))} · ${esc(d.startTime||"09:00")} 出發${endT!=null&&rows.length?" · 約 "+fmt(endT)+" 結束":""} · ${d.stops.length} 站${dk?" · "+fmtKm(dk):""}${cost?" · "+esc(money(cost,t.currency)):""}</div></div>
   <div class="row" style="gap:6px">${wxLine(t)}${segIdx.length?`<span class="chip ${savedN===segIdx.length?"ok":""}">${ico("offline")}路線已存 ${savedN}/${segIdx.length}</span>`:""}</div>
-  <div class="tools"><button class="btn sm pri" data-a="add">${ico("plus")}新增地點</button>${segIdx.length&&savedN<segIdx.length?`<button class="btn sm" data-a="prep">${ico("offline")}存下今天的路線</button>`:""}<button class="btn sm" data-a="opt">${ico("magic")}最順路線</button><button class="btn sm" data-a="dayedit">${ico("gear")}本日設定</button></div></div>
+  <div class="tools"><button class="btn sm pri" data-a="add">${ico("plus")}新增地點</button>${segIdx.length&&savedN<segIdx.length?`<button class="btn sm" data-a="prep">${ico("offline")}存下今天的路線</button>`:""}<button class="btn sm" data-a="opt">${ico("magic")}最順路線</button><button class="btn sm" data-a="dnote">${ico("note")}加筆記</button><button class="btn sm" data-a="dayedit">${ico("gear")}本日設定</button></div></div>
+  ${nb}
   ${d.stops.length?`<ol class="route">${li}</ol>`:`<div class="empty">這天還沒有安排。按「新增地點」搜尋，或到「探索」、「口袋清單」挑幾個加進來。</div>`}
   <div class="card"><div class="row between"><h3>Day ${day+1} 路線圖</h3><a class="btn sm ghost" href="${tpath("map")}">看大地圖</a></div><div class="fig" data-map="day"></div></div>`;
 }
@@ -394,7 +397,7 @@ function vStop(t){
   <div class="card"><div class="row between"><h3>時間安排</h3><button class="btn sm" data-a="stoptime">${ico("edit")}調整時間</button></div>
   <div class="tgrid"><div><span class="note">抵達</span><b class="num">${fmt(r.a)||"—"}</b><span class="note">${s.time?"固定時間":"接續上一站"}</span></div><div><span class="note">停留</span><b class="num">${r.stay?dur(r.stay):"—"}</b><span class="note">${s.leave?"依出發時間算":"自訂長度"}</span></div><div><span class="note">出發</span><b class="num">${fmt(r.e)||"—"}</b><span class="note">${s.leave?"固定時間":"抵達＋停留"}</span></div></div>
   ${r.late?`<div class="chip warn" style="justify-self:start;white-space:normal">照前面的行程，預計 ${fmt(r.a+r.late)} 才到，比設定的 ${esc(s.time)} 晚 ${dur(r.late)}</div>`:""}</div>
-  <div class="card"><h3>資訊</h3><dl class="kv" style="margin:0">${num(s.cost)?`<dt>花費</dt><dd class="num">${esc(money(num(s.cost),t.currency))}</dd>`:""}<dt>備註</dt><dd style="white-space:pre-wrap">${esc(s.note||"—")}</dd></dl></div>
+  <div class="card"><h3>資訊</h3><dl class="kv" style="margin:0">${num(s.cost)?`<dt>花費</dt><dd class="num">${esc(money(num(s.cost),t.currency))}</dd>`:""}<dt>備註</dt><dd style="white-space:pre-wrap"${s.imp&&s.note?' class="memo imp"':""}>${s.imp&&s.note?ico("alert"):""}${esc(s.note||"—")}</dd></dl></div>
   ${i>0?`<div class="sect"><h3>怎麼過來</h3><div class="list">${segCard(i-1,"從上一站「"+esc(st[i-1].name)+"」過來")}</div></div>`:""}`;
 }
 const curTabX=(a,r)=>tabOf(modeOf(a,r.dist));
@@ -539,13 +542,13 @@ function vInfo(t){
 }
 function vBook(t){
   return`<div class="row between"><p class="sub" style="flex:1">一頁看完整趟行程。</p><button class="btn" data-a="share">${ico("copy")}分享成文字</button></div>
-  <div class="book">${t.days.map((d,i)=>`<div class="card"><h3 style="color:${DAYC[i%DAYC.length]}">Day ${i+1}　${esc(dayLabel(t,i))}${d.title?"　"+esc(d.title):""}</h3>${plan(t,d).map((r,k)=>`<div class="bl"><span class="num">${fmt(r.a)}</span><div><b>${esc(r.s.name)}</b>${r.s.note?`<div class="note">${esc(r.s.note)}</div>`:""}${k<d.stops.length-1?`<div class="note">→ ${segInfo(t,i,k,r).main}</div>`:""}</div></div>`).join("")||'<p class="note">尚未安排</p>'}</div>`).join("")}
+  <div class="book">${t.days.map((d,i)=>`<div class="card"><h3 style="color:${DAYC[i%DAYC.length]}">Day ${i+1}　${esc(dayLabel(t,i))}${d.title?"　"+esc(d.title):""}</h3>${(d.notes||[]).map(n=>`<div class="note"${n.imp?' style="color:var(--coral);font-weight:700"':""}>${n.imp?"【重要】":"・"}${esc(n.text)}</div>`).join("")}${plan(t,d).map((r,k)=>`<div class="bl"><span class="num">${fmt(r.a)}</span><div><b>${esc(r.s.name)}</b>${r.s.note?`<div class="note">${esc(r.s.note)}</div>`:""}${k<d.stops.length-1?`<div class="note">→ ${segInfo(t,i,k,r).main}</div>`:""}</div></div>`).join("")||'<p class="note">尚未安排</p>'}</div>`).join("")}
   ${t.bookings.length?`<div class="card"><h3>票券</h3>${t.bookings.map(b=>`<div class="bl"><span class="note">${esc((BTYPES[b.type]||BTYPES.other)[0])}</span><div><b>${esc(b.title)}</b> <span class="num">${esc(b.code||"")}</span><div class="note">${esc((b.when||"").replace("T"," "))}</div></div></div>`).join("")}</div>`:""}</div>`;
 }
 const unesc=s=>String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
 function textTrip(t){
   let s=`【${t.title}】${t.place||""}\n${t.start||""} 起 ${t.days.length} 天\n`;
-  t.days.forEach((d,i)=>{s+=`\nDay ${i+1} ${dayLabel(t,i)} ${d.title||""}\n`;plan(t,d).forEach((r,k)=>{s+=`${fmt(r.a)||"--:--"} ${r.s.name}${r.s.note?"（"+r.s.note+"）":""}\n`;if(k<d.stops.length-1)s+=`   ↓ ${unesc(segInfo(t,i,k,r).main)}\n`})});
+  t.days.forEach((d,i)=>{s+=`\nDay ${i+1} ${dayLabel(t,i)} ${d.title||""}\n`;(d.notes||[]).forEach(n=>{s+=(n.imp?"【重要】":"・")+n.text+"\n"});plan(t,d).forEach((r,k)=>{s+=`${fmt(r.a)||"--:--"} ${r.s.name}${r.s.note?"（"+r.s.note+"）":""}\n`;if(k<d.stops.length-1)s+=`   ↓ ${unesc(segInfo(t,i,k,r).main)}\n`})});
   return s;
 }
 
@@ -675,11 +678,12 @@ function stopForm(src,i,dayIdx){
   <p class="note" style="margin:-4px 0 0">時間留空會依上一站自動接續；填了「幾點走」就以它為準。</p>
   <div class="two"><label class="f">預計花費（${esc(t.currency)}）<input type="number" id="s-cost" name="cost" min="0" value="${esc(s.cost)}"></label><label class="f">地址（選填）<input type="text" id="s-addr" name="addr" value="${esc(s.addr)}"></label></div>
   <label class="f">備註（必吃、營業時間、要預約…）<textarea id="s-note" name="note">${esc(s.note)}</textarea></label>
+  <label class="ck"><input type="checkbox" name="imp" ${s.imp?"checked":""}> 標為重要（行程上用紅色醒目顯示）</label>
   ${foot(i==null?"":"刪除地點")}`,fd=>{
     const v=Object.fromEntries(fd);if(!v.name.trim()){$("#s-name").focus();return false}
     const moved=hasXY(draft)!==hasXY(s)||(hasXY(s)&&hasXY(draft)&&(Math.abs(s.lat-draft.lat)>1e-5||Math.abs(s.lng-draft.lng)>1e-5));
     const ta=toMin(v.time),tl=toMin(v.leave);
-    const n={...s,id:s.id||uid(),name:v.name.trim(),cat:v.cat,time:v.time,leave:v.leave,dur:ta!=null&&tl!=null&&tl>=ta?tl-ta:num(v.dur),cost:num(v.cost),addr:v.addr,note:v.note,lat:hasXY(draft)?draft.lat:null,lng:hasXY(draft)?draft.lng:null,move:{...(s.move||{})}};
+    const n={...s,id:s.id||uid(),name:v.name.trim(),cat:v.cat,time:v.time,leave:v.leave,dur:ta!=null&&tl!=null&&tl>=ta?tl-ta:num(v.dur),cost:num(v.cost),addr:v.addr,note:v.note,imp:!!v.imp,lat:hasXY(draft)?draft.lat:null,lng:hasXY(draft)?draft.lng:null,move:{...(s.move||{})}};
     if(moved)delete n.move.routes;
     if(v.where!==where&&i!=null){delete n.done;delete n.move.routes}
     mut(x=>{const from=src==="w"?x.wish:x.days[dd].stops,to=v.where==="w"?x.wish:x.days[+v.where].stops;
@@ -724,6 +728,14 @@ function timeForm(d,i){
     else sum.textContent=`${fmt(a)} 到，待 ${dur(dd)}，${fmt(a+dd)} 走`};
   [A,Lv].forEach(x=>x.addEventListener("input",show));D.addEventListener("input",()=>{Lv.value="";show()});
   panel.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{D.value=b.dataset.q;Lv.value="";show()});show();
+}
+function noteForm(k){
+  const t=cur,n=k==null?{text:"",imp:false}:t.days[day].notes[k];
+  open(`<h2>${k==null?"新增":"編輯"} Day ${day+1} 筆記</h2><label class="f">內容<textarea id="n-text" name="text" rows="4" placeholder="例如：記得帶護照、這天要早起、餐廳 18:00 要報到">${esc(n.text)}</textarea></label>
+  <label class="ck"><input type="checkbox" name="imp" ${n.imp?"checked":""}> 重要（紅色顯示、排在最上面）</label>${foot(k==null?"":"刪除")}`,fd=>{
+    const v=Object.fromEntries(fd),text=(v.text||"").trim();if(!text){$("#n-text").focus();return false}
+    mut(x=>{const ns=x.days[day].notes||(x.days[day].notes=[]);if(k==null)ns.push({id:uid(),text,imp:!!v.imp});else Object.assign(ns[k],{text,imp:!!v.imp})})});
+  onDel(()=>{close();mut(x=>x.days[day].notes.splice(k,1),"已刪除筆記")});
 }
 function dayForm(){
   const t=cur,d=t.days[day];
@@ -812,7 +824,7 @@ document.addEventListener("click",e=>{
     day:()=>{day=i;render(true)},addday:()=>{mut(x=>x.days.push({stops:[],startTime:"09:00"}));day=t.days.length-1;render(true)},
     tmenu:()=>tripMenu(b.dataset.id),
     wfolder:()=>{wal.folder=b.dataset.k;render(true)},wnewf:()=>folderForm(null),wfset:()=>folderForm(t.folders.find(f=>f.id===wal.folder)),wview:()=>viewFile(b.dataset.id),
-    tripedit:()=>tripForm(t),dayedit:dayForm,add:()=>stopForm("d",null),
+    tripedit:()=>tripForm(t),dayedit:dayForm,dnote:()=>noteForm(b.dataset.i!=null?+b.dataset.i:null),add:()=>stopForm("d",null),
     editstop:()=>stopForm("d",R.i,R.d),stoptime:()=>timeForm(R.d,R.i),fixloc:()=>stopForm("d",i,R.d),donehere:()=>mut(x=>{const s=x.days[R.d].stops[R.i];s.done=!s.done}),
     done:()=>mut(x=>{const s=x.days[day].stops[i];s.done=!s.done}),
     opt:()=>{const d=t.days[day],before=dayKm(d),r=optimize(d.stops);if(!r){toast("需要第一站和至少 2 個其他地點有位置才能排");return}
