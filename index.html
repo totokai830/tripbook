@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅程手帳</title>
+<meta name="description" content="可離線使用的旅行行程規劃：每日路線、地圖、附近探索、天氣、記帳分帳、行李清單。">
+<meta name="theme-color" content="#2348d8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="旅程手帳">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <button class="brand" id="home" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M2 13l20-8-6 16-4-6z M12 15l4-6"/></svg>旅程手帳</button>
+  <button class="btn sm" id="install" type="button" hidden>安裝到手機</button>
+  <span class="sync" id="sync"></span>
+</div></header>
+<main class="wrap" id="app"><p class="sub">正在載入你的行程…</p></main>
+<div class="sheet" id="sheet" hidden><form class="panel" id="panel" novalidate></form></div>
+<div class="toast" id="toast" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
