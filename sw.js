@@ -1,5 +1,5 @@
 /* 旅程手帳 service worker：App 本體離線可用；看過的地圖圖磚存起來（上限約 3000 張） */
-const VER = "tripbook-v4";
+const VER = "tripbook-v5";
 const TILES = "tripbook-tiles";
 const SHELL = ["./", "./index.html", "./app.js", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
@@ -29,13 +29,13 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (r.mode === "navigate") {
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(VER).then(c => c.put("./index.html", cp)); return res; })
+    e.respondWith(fetch(r, { cache: "no-cache" }).then(res => { const cp = res.clone(); caches.open(VER).then(c => c.put("./index.html", cp)); return res; })
       .catch(() => caches.match("./index.html", { ignoreSearch: true })));
     return;
   }
   // App 自己的檔案：有網路就拿最新版，沒網路用快取
   if (u.origin === location.origin) {
-    e.respondWith(caches.open(VER).then(c => fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; })
+    e.respondWith(caches.open(VER).then(c => fetch(r, { cache: "no-cache" }).then(res => { if (res.ok) c.put(r, res.clone()); return res; })
       .catch(async () => (await c.match(r, { ignoreSearch: true })) || new Response("", { status: 504 }))));
     return;
   }
