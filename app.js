@@ -663,7 +663,7 @@ function stopForm(src,i,dayIdx){
   draft={lat:s.lat,lng:s.lng};
   const where=src==="w"?"w":String(dd);
   open(`<h2>${i==null?"新增地點":"編輯地點"}</h2>
-  <label class="f">搜尋地點<div class="row" style="flex-wrap:nowrap"><input type="search" id="s-q" placeholder="例如：清水寺、Kiyomizu-dera"><button type="button" class="btn" id="s-find">${ico("search")}搜尋</button></div></label>
+  <label class="f">搜尋地點<div class="row" style="flex-wrap:nowrap"><input type="search" id="s-q" placeholder="打兩個字就會跳出選項，例如：清水"><button type="button" class="btn" id="s-find">${ico("search")}搜尋</button></div></label>
   <div class="results" id="s-res"></div>
   <div class="row" style="gap:8px"><button type="button" class="btn sm" id="s-here">${ico("near")}用我現在的位置</button><button type="button" class="btn sm" id="s-paste">貼 Google 地圖連結</button></div>
   <input type="text" id="s-loc" placeholder="貼上 Google 地圖網址或座標" hidden>
@@ -689,10 +689,14 @@ function stopForm(src,i,dayIdx){
   });
   const nb=(()=>{const st=src!=="w"&&t.days[dd]?t.days[dd].stops:[];return(i!=null?[st[i-1],st[i+1]]:[st[st.length-1]]).find(hasXY)||tripLoc(t,dd)})();
   const msg=$("#s-loc-msg"),setXY=(p,label)=>{draft={lat:p.lat,lng:p.lng};const far=nb&&km(p,nb)>150;msg.className=far?"err":"hint";msg.textContent=label+(far?`（注意：離這趟旅程其他地點約 ${fmtKm(km(p,nb))}，確定是這裡嗎？）`:"")};
-  const find=async()=>{const q=$("#s-q").value.trim();if(!q)return;msg.className="note";msg.textContent="搜尋中…";
-    try{const r=await searchPlace(q,myPos&&(!nb||km(myPos,nb)<100)?myPos:nb);msg.textContent="點選結果帶入：";resultsUI(r,$("#s-res"),p=>{setXY(p,"已帶入「"+p.name+"」的位置");$("#s-name").value=p.name;if(p.addr)$("#s-addr").value=p.addr;$("#s-res").innerHTML=""})}
-    catch(e){msg.className="err";msg.textContent=online()?"搜尋失敗，稍後再試":"離線中，連上網路才能搜尋。可以先只填名稱。"}};
-  $("#s-find").onclick=find;$("#s-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find()}});
+  let seq=0,tmr=null;
+  const find=async(auto)=>{const q=$("#s-q").value.trim(),my=++seq;clearTimeout(tmr);if(!q){$("#s-res").innerHTML="";msg.textContent="";return}
+    if(auto&&!online())return;msg.className="note";msg.textContent="搜尋中…";
+    try{const r=await searchPlace(q,myPos&&(!nb||km(myPos,nb)<100)?myPos:nb);if(my!==seq||!$("#s-q"))return;msg.textContent=r.length?"點選結果帶入：":"";if(!r.some(x=>(x.name||"").includes(q)))msg.textContent=(r.length?"沒有完全符合的，上面是相近的。":"")+"找不到想去的店？在 Google 地圖找到後按「分享 → 複製連結」，再按「貼 Google 地圖連結」。";resultsUI(r,$("#s-res"),p=>{setXY(p,"已帶入「"+p.name+"」的位置");$("#s-name").value=p.name;if(p.addr)$("#s-addr").value=p.addr;$("#s-res").innerHTML=""})}
+    catch(e){if(my!==seq)return;msg.className="err";msg.textContent=online()?"搜尋失敗，稍後再試":"離線中，連上網路才能搜尋。可以先只填名稱。"}};
+  const later=()=>{clearTimeout(tmr);const q=$("#s-q").value.trim();if(!q){find();return}if([...q].length<2)return;tmr=setTimeout(()=>find(true),400)};
+  $("#s-find").onclick=()=>find();$("#s-q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();find()}});
+  $("#s-q").addEventListener("input",e=>{if(!e.isComposing)later()});$("#s-q").addEventListener("compositionend",later);
   $("#s-here").onclick=async()=>{msg.className="note";msg.textContent="定位中…";try{await locate();setXY(myPos,"已用你目前的位置")}catch(e){msg.className="err";msg.textContent=e.message}};
   $("#s-paste").onclick=()=>{$("#s-loc").hidden=false;$("#s-loc").focus()};
   $("#s-loc").addEventListener("input",e=>{const p=parseLoc(e.target.value);
