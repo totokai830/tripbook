@@ -79,7 +79,8 @@ function norm(t){
   t.wish.forEach(s=>{s.id=s.id||uid();s.move=s.move||{}});
   t.members=Array.isArray(t.members)&&t.members.length?t.members:["我"];
   t.currency=t.currency||"NT$";t.home=t.home||"NT$";t.rate=num(t.rate)||1;
-  if(!Array.isArray(t.folders))t.folders=[{id:"f-tix",name:"票券"},{id:"f-doc",name:"證件"},{id:"f-etc",name:"其他"}];
+  if(!Array.isArray(t.folders))t.folders=[{id:"f-fly",name:"機票"},{id:"f-tix",name:"票券"},{id:"f-doc",name:"證件"},{id:"f-etc",name:"其他"}];
+  if(!t.flyF){t.flyF=1;if(!t.folders.some(f=>f.id==="f-fly"))t.folders.unshift({id:"f-fly",name:"機票"})}
   return t;
 }
 function status(t){
@@ -394,7 +395,7 @@ function vStop(t){
   <div class="tgrid"><div><span class="note">抵達</span><b class="num">${fmt(r.a)||"—"}</b><span class="note">${s.time?"固定時間":"接續上一站"}</span></div><div><span class="note">停留</span><b class="num">${r.stay?dur(r.stay):"—"}</b><span class="note">${s.leave?"依出發時間算":"自訂長度"}</span></div><div><span class="note">出發</span><b class="num">${fmt(r.e)||"—"}</b><span class="note">${s.leave?"固定時間":"抵達＋停留"}</span></div></div>
   ${r.late?`<div class="chip warn" style="justify-self:start;white-space:normal">照前面的行程，預計 ${fmt(r.a+r.late)} 才到，比設定的 ${esc(s.time)} 晚 ${dur(r.late)}</div>`:""}</div>
   <div class="card"><h3>資訊</h3><dl class="kv" style="margin:0">${num(s.cost)?`<dt>花費</dt><dd class="num">${esc(money(num(s.cost),t.currency))}</dd>`:""}<dt>備註</dt><dd style="white-space:pre-wrap">${esc(s.note||"—")}</dd></dl></div>
-  ${i>0||i<st.length-1?`<div class="sect"><h3>交通</h3><div class="list">${i>0?segCard(i-1,"從上一站「"+esc(st[i-1].name)+"」過來"):""}${i<st.length-1?segCard(i,"前往下一站「"+esc(st[i+1].name)+"」"):""}</div></div>`:""}`;
+  ${i>0?`<div class="sect"><h3>怎麼過來</h3><div class="list">${segCard(i-1,"從上一站「"+esc(st[i-1].name)+"」過來")}</div></div>`:""}`;
 }
 const curTabX=(a,r)=>tabOf(modeOf(a,r.dist));
 function vRoute(t){
@@ -560,7 +561,7 @@ function vWallet(t){
   if(wal.folder!=="all"&&!t.folders.some(f=>f.id===wal.folder))wal.folder="all";
   const fo=t.folders.find(f=>f.id===wal.folder);
   return`<p class="sub">Klook、KKday 票券、訂房確認、證件照片…存在這支手機，沒網路也能打開。</p>
-  <div class="chips" role="group" aria-label="資料夾"><button aria-pressed="${wal.folder==="all"}" data-a="wfolder" data-k="all">全部 <span class="note" data-cnt="all"></span></button>${t.folders.map(f=>`<button aria-pressed="${wal.folder===f.id}" data-a="wfolder" data-k="${esc(f.id)}">${ico("folder")}${esc(f.name)} <span class="note" data-cnt="${esc(f.id)}"></span></button>`).join("")}<button data-a="wnewf">${ico("plus")}新資料夾</button></div>
+  <div class="chips" role="group" aria-label="資料夾"><button aria-pressed="${wal.folder==="all"}" data-a="wfolder" data-k="all">全部 <span class="note" data-cnt="all"></span></button>${t.folders.map(f=>`<button aria-pressed="${wal.folder===f.id}" data-a="wfolder" data-k="${esc(f.id)}">${ico(f.id==="f-fly"?"plane":"folder")}${esc(f.name)} <span class="note" data-cnt="${esc(f.id)}"></span></button>`).join("")}<button data-a="wnewf">${ico("plus")}新資料夾</button></div>
   <div class="row"><label class="btn pri" for="wal-in">${ico("plus")}加入照片或 PDF${fo?"到「"+esc(fo.name)+"」":""}</label><input type="file" id="wal-in" class="vh" accept="image/*,application/pdf" multiple>${fo?`<button class="btn" data-a="wfset">${ico("gear")}資料夾設定</button>`:""}</div>
   <div class="wgrid" id="wgrid"><p class="note">載入中…</p></div>
   <p class="note" style="margin:0" id="wuse"></p>`;
