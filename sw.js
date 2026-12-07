@@ -1,9 +1,9 @@
 /* 旅程手帳 service worker：App 本體離線可用；看過的地圖圖磚存起來（上限約 3000 張） */
-const VER = "tripbook-v1";
+const VER = "tripbook-v2";
 const TILES = "tripbook-tiles";
 const SHELL = ["./", "./index.html", "./app.js", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
-const LIVE = /(open-meteo\.com|photon\.komoot\.io|overpass-api\.de)/;
+const LIVE = /(open-meteo\.com|photon\.komoot\.io|overpass|transitous\.org|routing\.openstreetmap\.de)/;
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { mode: u.startsWith("http") ? "cors" : "same-origin" })).catch(() => {})))).then(() => self.skipWaiting()));
